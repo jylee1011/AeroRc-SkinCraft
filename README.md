@@ -2,7 +2,11 @@
 
 삼면도와 횡단면에서 읽은 치수를 바탕으로 **RC 고정익 항공기의 편집 가능한 외피(Skin)**를 Autodesk Fusion에서 만든다. 최초안의 전체 비례를 확인한 뒤, 기체별 결합 계획으로 닫힌 솔리드를 만들 수 있다. 결과는 Fusion 설계 이력이 있는 F3D와 사선·삼면 이미지다.
 
-[도구와 설명서 ZIP](https://github.com/jylee1011/AeroRc-SkinCraft/raw/main/dist/AeroRc-SkinCraft-1.0.0-docs.1.zip) · [SHA-256](https://github.com/jylee1011/AeroRc-SkinCraft/blob/main/dist/AeroRc-SkinCraft-1.0.0-docs.1.zip.sha256) · [입력 데이터와 생성 논리](SKIN-DESIGN.md) · [텍스트 실행 안내](readme.txt)
+**[최신 정식판 다운로드](https://github.com/jylee1011/AeroRc-SkinCraft/releases/latest)**
+
+릴리스 페이지의 **Assets**에서 도구와 설명서가 담긴 ZIP과 같은 이름의 `.sha256` 파일을 받으세요. GitHub가 자동 생성하는 `Source code` 파일은 소스 보관용입니다.
+
+[입력 데이터와 생성 논리](SKIN-DESIGN.md) · [텍스트 실행 안내](readme.txt)
 
 ## 생성 결과 예시
 
