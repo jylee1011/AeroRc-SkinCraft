@@ -1,47 +1,82 @@
 # AeroRc-SkinCraft 1.0.0
 
-RC 고정익의 편집 가능한 Fusion 외피를 만드는 정식판. 엔진 rc_cad 0.13.0. 설계자가 해석한 단면과 배치를 사용한다. 내부 구조, 비행 안전, 제작 적합성은 평가하지 않는다.
+삼면도와 횡단면에서 읽은 치수를 바탕으로 **RC 고정익 항공기의 편집 가능한 외피(Skin)**를 Autodesk Fusion에서 만든다. 최초안의 전체 비례를 확인한 뒤, 기체별 결합 계획으로 닫힌 솔리드를 만들 수 있다. 결과는 Fusion 설계 이력이 있는 F3D와 사선·삼면 이미지다.
 
-처음 사용하는 경우 [프로젝트 복사·문제 해결·수신자 안내](HANDOFF.md)를 함께 읽는다. [변경 기록](CHANGELOG.md)에서 검증 범위를 확인한다.
+[도구와 설명서 ZIP](https://github.com/jylee1011/AeroRc-SkinCraft/raw/main/dist/AeroRc-SkinCraft-1.0.0-docs.1.zip) · [SHA-256](https://github.com/jylee1011/AeroRc-SkinCraft/blob/main/dist/AeroRc-SkinCraft-1.0.0-docs.1.zip.sha256) · [입력 데이터와 생성 논리](SKIN-DESIGN.md) · [텍스트 실행 안내](readme.txt)
 
-## 다운로드
+## 생성 결과 예시
 
-[정식 ZIP](https://github.com/jylee1011/AeroRc-SkinCraft/raw/v1.0.0/dist/AeroRc-SkinCraft-1.0.0.zip) · [SHA-256](https://github.com/jylee1011/AeroRc-SkinCraft/blob/v1.0.0/dist/AeroRc-SkinCraft-1.0.0.zip.sha256) · [GitHub 저장소](https://github.com/jylee1011/AeroRc-SkinCraft)
+| Bell X-1 | A-4F Skyhawk |
+|---|---|
+| ![Bell X-1 동체와 주익, 꼬리날개를 결합한 Fusion 화면](docs/bell.png) | ![A-4F의 측면 흡입구와 삼각익을 포함한 Fusion 화면](docs/a4f.png) |
+| [동체 단면 12개](examples/bell.json) · 최초안 14개 바디 · Rail 연결 36쌍 | [동체 단면 16개](examples/a4f.json) · 최초안 20개 바디 · Rail 연결 48쌍 |
+| [폐쇄 계획](examples/bell-close.json) 적용 후 솔리드 1개, 39면 | [폐쇄 계획](examples/a4f-close.json) 적용 후 솔리드 1개, 50면 |
 
-저장소를 복제했다면 루트에서 바로 실행할 수 있다. Git을 사용하지 않는 경우 정식 ZIP과 체크섬을 받는다. 저장소의 소스 전체 ZIP과 정식 ZIP은 해시가 다르다.
+두 이미지는 1.0.0 정식판의 실제 Fusion 폐쇄 결과다. 두 예제 모두 저장 후 다시 열었을 때 열린 에지가 0개였다. 면 수는 이 예제의 관측값이다. 기체가 달라지면 같은 수치를 목표로 삼지 않는다.
 
-## 시작
+## 어떤 자료가 필요한가
 
-Windows에서 배포 ZIP과 함께 받은 .sha256의 값이 Get-FileHash 결과와 일치하는지 확인한다. ZIP을 쓰기 가능한 짧은 경로에 풀고 이 문서가 있는 폴더에서 실행한다. Python 3.12와 NumPy·Pillow를 사용한 환경에서 시험했다. Fusion 실행에는 Autodesk Fusion과 127.0.0.1 포트 27182에서 fusion_mcp_execute를 제공하는 로컬 MCP 서버가 필요하다. Fusion 및 서버는 동봉하지 않는다. 신뢰하는 도구와 입력만 사용하고 Fusion의 다른 작업은 먼저 저장한다.
+- **동봉 예제 재현**에는 별도의 원도가 필요 없다. `bell`, `a4f`, `f104`, `f4u`, `mig15`의 설계 입력이 들어 있다.
+- **새 기체 설계**에는 축척을 정할 기준 치수, 기수부터 꼬리까지의 상·하 윤곽과 반폭, 주요 위치의 횡단면, 날개와 미익의 앞전·뒷전·높이·두께, 캐노피와 흡입구 등 기종별 특징이 필요하다. 삼면도·단면도·메시에서 설계자가 읽은 값을 mm 단위의 `design/layout.json`으로 정리한다. 사진이나 메시만 넣어 자동 변환하는 기능은 없다.
+- **솔리드 폐쇄**에는 바디 이름과 결합 순서를 담은 `design/close.json`이 추가로 필요하다. 실제 입력 구조는 [설계 명세와 예제](SKIN-DESIGN.md)를 참고한다.
 
-```powershell
+## 외피를 설계하는 기준
+
+1. **전체 윤곽과 배치를 먼저 맞춘다.** 기수, 최대폭, 익근, 동체가 좁아지는 위치와 꼬리 등 형상이 바뀌는 지점에 단면을 둔다. 기준점과 축척을 고정하고 서로 다른 방향의 실루엣을 따로 판단한다.
+2. **직선과 곡선을 구분한다.** 날개 앞전·뒷전의 직선 테이퍼를 보존하고 굽힘과 둥근 끝은 구간을 나눈다. 동체는 상·하·측면 Rail로 단면 사이의 곡률을 제어한다.
+3. **특징을 유지한 채 제어점을 줄인다.** 필요한 특징점을 보호하고 대응점이 명확한 구간에서 단면과 Rail을 연동한다. 익면과 캐노피, 흡입구는 역할별 바디로 구성한다.
+4. **검토와 폐쇄를 분리한다.** 최초안은 원도 대조에 사용한다. 폐쇄할 때 기존 면과 교차 경계를 우선 사용하고 노출된 빈 구간만 보완한다. 내부 덕트·구조 설계나 비행 적합성은 다루지 않는다.
+
+## Bell X-1을 처음부터 재현하기
+
+Windows PowerShell에서 압축을 푼 도구 폴더 또는 복제한 저장소 루트를 연다. Python 3.12와 동봉 requirements.txt를 사용한다. Fusion과 로컬 MCP 서버는 별도 준비가 필요하다. Fusion에서 다른 작업을 저장한 뒤 실행한다. 서버는 `http://127.0.0.1:27182/mcp`에서 `fusion_mcp_execute`를 제공해야 한다. 신뢰하는 서버와 입력만 사용한다.
+
+### 1. 설치와 입력 검사
+
+아래 블록은 같은 PowerShell 창에서 순서대로 실행한다. 명령이 실패하면 다음 단계로 넘어가지 않는다. 매번 새로운 프로젝트 경로를 쓴다. A-4F를 재현할 때는 첫 줄의 `bell`을 `a4f`로 바꾸고 처음부터 실행한다.
+
+~~~powershell
+$model = 'bell'
+$project = "../fleet/$model-$(Get-Date -Format yyyyMMdd-HHmmss)"
+python --version
 python -m pip install -r requirements.txt
 python -B aircraft.py doctor
+python -B aircraft.py init $project --example $model
+python -B aircraft.py validate $project
+~~~
+
+여기까지는 Fusion 없이 가능하다. doctor는 배포 파일과 예제 5개를 확인한다. validate는 입력과 필수 바디 목록을 검사한다. 예제 자체를 바꾸지 말고 새 프로젝트의 `design/layout.json`을 편집한다.
+
+### 2. Fusion에서 최초안 생성
+
+~~~powershell
 python -B bridge.py tools
-python -B aircraft.py init ../fleet/Bell --example bell
-python -B aircraft.py validate ../fleet/Bell
-python -B aircraft.py preview ../fleet/Bell
-python -B aircraft.py list ../fleet/Bell
-```
+if ($LASTEXITCODE) { throw 'Check the local Fusion MCP server' }
+python -B aircraft.py preview $project
+if ($LASTEXITCODE) { throw 'Check the preview execution.log' }
+python -B aircraft.py list $project
+$preview = (Get-ChildItem "$project/runs" -Directory -Filter '*-preview-*' | Sort-Object Name | Select-Object -Last 1).Name
+python -B aircraft.py verify $project $preview
+Get-ChildItem "$project/runs/$preview/cad" -Filter *.png
+~~~
 
-doctor는 배포 파일과 예제를 오프라인 검사한다. tools는 로컬 서버 연결을 확인한다. 예제는 bell, a4f, f104, f4u, mig15다. 기존 폴더는 초기화하지 않는다. [설계 입력](DESIGN-INPUT.md)을 참고해 design/layout.json을 편집한다. references에 원자료를 보관하고 DESIGN.md에 설계 의도를 적는다.
+`cad`의 view.png, plan.png, side.png, front.png를 원도와 대조한다. layout.f3d는 편집 가능한 최초안이다. 열린 면이나 별도 바디가 있을 수 있다. `checked`는 기록 검사 결과다. 외형 채택은 검토자가 결정한다. 서버 연결이 실패하면 Fusion과 MCP 서버 실행 여부, 주소와 로컬 접근 권한을 확인한다.
 
-## 최초안 검토와 별도 폐쇄
+### 3. 채택한 최초안의 사본을 닫고 전달하기
 
-runs 아래 실행 ID별 cad 폴더의 view.png, plan.png, side.png, front.png와 layout.f3d를 검토한다. preview는 열린 면과 별도 바디를 허용한다. checked는 기록 검사를 통과했다는 뜻이다. 기종 특징과 비례는 원도와 별도로 대조한다.
+동봉된 폐쇄 계획은 Bell X-1과 A-4F에만 있다. 아래는 방금 확인한 최초안에 적용한다. 다른 실행을 채택했다면 list에서 해당 ID를 찾아 $preview에 지정한다.
 
-아래 PREVIEW_ID와 CLOSED_ID는 list에서 확인한 실제 실행 ID로 바꾼다. close는 지정한 최초안 사본과 현재 design/close.json을 사용한다. Bell과 A-4F만 예제 폐쇄 계획이 있다. 형상이 달라지면 결합 순서를 다시 판단한다.
+~~~powershell
+python -B aircraft.py close $project $preview
+if ($LASTEXITCODE) { throw 'Check the close execution.log' }
+$closed = (Get-ChildItem "$project/runs" -Directory -Filter '*-close-*' | Sort-Object Name | Select-Object -Last 1).Name
+python -B aircraft.py verify $project $closed
+if ($LASTEXITCODE) { throw 'Check the saved run' }
+python -B aircraft.py export $project $closed
+python -B verify_delivery.py "$project/exports/$closed.zip"
+Get-Content "$project/runs/$closed/cad/results.json"
+~~~
 
-```powershell
-python -B aircraft.py close ../fleet/Bell PREVIEW_ID
-python -B aircraft.py verify ../fleet/Bell CLOSED_ID
-python -B aircraft.py export ../fleet/Bell CLOSED_ID
-```
+성공하면 `5 hashes OK closed`가 표시된다. ZIP을 새 폴더에 풀고 Fusion의 파일 열기에서 컴퓨터의 `layout.f3d`를 선택한다. 바디와 타임라인을 확인한다. verify와 verify_delivery는 파일을 대조하며 Fusion을 실행하지 않는다. 재실행하려면 프로젝트 전체와 도구를 보관한다. 실패 기록은 runs 아래에 남긴다.
 
-verify는 저장 기록과 파일 해시를 재검산한다. Fusion을 다시 열지 않는다. export는 선택한 실행의 F3D와 네 화면, 전달 목록만 exports에 ZIP으로 만든다. preview를 내보내면 열린 최초안임을 알린다. 자동 전송은 없다. CAD 내부 메타데이터와 원자료 권리는 공유 전에 확인한다.
-
-## 보존과 복구
-
-각 실행은 입력 사본, 자료 해시, 상위 실행 ID, 엔진 사본, 로그와 결과를 별도 보존한다. 실패 기록을 지우지 말고 새 실행을 만든다. 연결 시간 초과 시 Fusion에서 기존 작업의 완료 여부부터 확인한다. CAD 사본을 손으로 수정할 때는 runs 밖에 새 개정본을 만든다. 변경 이력을 DESIGN.md에 남긴다.
-
-백업할 때 프로젝트 전체와 사용한 배포 ZIP을 함께 보관한다. exports만으로 설계 과정을 복원할 수 없다. 로컬 절대 경로가 남는 run.py는 다른 컴퓨터에서 직접 실행하지 않는다. 이전 실행의 해시를 보존하고 같은 버전의 도구로 새 실행을 만든다. 도구 교체는 새 폴더에 압축을 풀어 수행한다. 도구와 예제의 공개 재배포 권한은 별도로 확인한다.
+[입력 데이터와 생성 논리](SKIN-DESIGN.md) · [간단 입력표](DESIGN-INPUT.md) · [복사·복구와 인계](HANDOFF.md) · [변경 기록](CHANGELOG.md)
