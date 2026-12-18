@@ -1,0 +1,76 @@
+name: Package and release
+run-name: ${{ github.event_name == 'push' && 'Release' || 'Dry run' }} ${{ inputs.tag || github.ref_name }}
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Test version (no release or tag is created)'
+        required: true
+        default: 'v0.0.0-rc.1'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skincraft-${{ github.event_name == 'push' && 'publish' || github.run_id }}
+  cancel-in-progress: false
+  queue: max
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || (github.event.created && !github.event.deleted)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install runtime dependencies
+        run: python -m pip install --only-binary=:all: -r requirements.txt
+      - name: Test release safeguards
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - name: Build, extract and validate examples
+        run: python tools/release.py build "$RELEASE_TAG" out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-package
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-package
+          path: out/
+      - name: Recheck downloaded files without publishing
+        if: github.event_name == 'workflow_dispatch'
+        run: python tools/publish.py
+      - name: Verify, upload to draft and publish
+        if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created && !github.event.deleted
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish.py
