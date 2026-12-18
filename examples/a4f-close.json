@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "output": "Skyhawk",
+  "steps": [
+    {
+      "name": "Skin",
+      "op": "stitch",
+      "parts": [
+        "HalfSkin",
+        "HalfSkinMirror"
+      ]
+    },
+    {
+      "name": "Nose",
+      "op": "cap",
+      "parts": [
+        "Skin"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "Exhaust",
+      "op": "cap",
+      "parts": [
+        "Skin"
+      ],
+      "end": "rear"
+    },
+    {
+      "name": "Core",
+      "op": "stitch",
+      "parts": [
+        "Skin",
+        "Nose",
+        "Exhaust"
+      ]
+    },
+    {
+      "name": "Floor",
+      "op": "bridge",
+      "parts": [
+        "Canopy"
+      ]
+    },
+    {
+      "name": "WindshieldPlane",
+      "op": "plane",
+      "parts": [
+        "Screen"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "Roof",
+      "op": "union_cells",
+      "parts": [
+        "Core",
+        "Screen",
+        "Canopy",
+        "Spine",
+        "Floor",
+        "WindshieldPlane"
+      ],
+      "cells": 3,
+      "gain_cm3": [
+        60,
+        200
+      ]
+    },
+    {
+      "name": "Web0",
+      "op": "bridge",
+      "parts": [
+        "Intake"
+      ]
+    },
+    {
+      "name": "Cap0",
+      "op": "cap",
+      "parts": [
+        "Intake",
+        "Web0"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "Side0",
+      "op": "union_cells",
+      "parts": [
+        "Roof",
+        "Intake",
+        "Web0",
+        "Cap0"
+      ],
+      "cells": 2,
+      "gain_cm3": [
+        30,
+        100
+      ]
+    },
+    {
+      "name": "Web1",
+      "op": "bridge",
+      "parts": [
+        "IntakeMirror"
+      ]
+    },
+    {
+      "name": "Cap1",
+      "op": "cap",
+      "parts": [
+        "IntakeMirror",
+        "Web1"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "Side1",
+      "op": "union_cells",
+      "parts": [
+        "Side0",
+        "IntakeMirror",
+        "Web1",
+        "Cap1"
+      ],
+      "cells": 2,
+      "gain_cm3": [
+        30,
+        100
+      ]
+    },
+    {
+      "name": "Probe",
+      "op": "stitch",
+      "parts": [
+        "ProbeA",
+        "ProbeB"
+      ]
+    },
+    {
+      "name": "ProbeCap",
+      "op": "cap",
+      "parts": [
+        "Probe"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "Fuselage",
+      "op": "union_cells",
+      "parts": [
+        "Side1",
+        "Probe",
+        "ProbeCap"
+      ],
+      "cells": 2,
+      "gain_cm3": [
+        0.5,
+        3
+      ]
+    },
+    {
+      "name": "Vertical",
+      "op": "join",
+      "parts": [
+        "Fuselage",
+        "FinBase",
+        "Fin",
+        "FinTip"
+      ]
+    },
+    {
+      "name": "Wings",
+      "op": "join",
+      "parts": [
+        "Vertical",
+        "Main",
+        "MainMirror",
+        "MainTip",
+        "MainTipMirror"
+      ]
+    },
+    {
+      "name": "Skyhawk",
+      "op": "join",
+      "parts": [
+        "Wings",
+        "Tail",
+        "TailMirror",
+        "TailTip",
+        "TailTipMirror"
+      ]
+    }
+  ]
+}

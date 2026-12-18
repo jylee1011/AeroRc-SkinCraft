@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "output": "BellX1",
+  "steps": [
+    {
+      "name": "Skin",
+      "op": "stitch",
+      "parts": [
+        "HalfSkin",
+        "HalfSkinMirror"
+      ]
+    },
+    {
+      "name": "Corefront",
+      "op": "cap",
+      "parts": [
+        "Skin"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "Corerear",
+      "op": "cap",
+      "parts": [
+        "Skin"
+      ],
+      "end": "rear"
+    },
+    {
+      "name": "Core",
+      "op": "stitch",
+      "parts": [
+        "Skin",
+        "Corefront",
+        "Corerear"
+      ]
+    },
+    {
+      "name": "GlazingWeb",
+      "op": "bridge",
+      "parts": [
+        "Glazing"
+      ]
+    },
+    {
+      "name": "GlazingSolidfront",
+      "op": "cap",
+      "parts": [
+        "Glazing",
+        "GlazingWeb"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "GlazingSolidrear",
+      "op": "cap",
+      "parts": [
+        "Glazing",
+        "GlazingWeb"
+      ],
+      "end": "rear"
+    },
+    {
+      "name": "GlazingSolid",
+      "op": "stitch",
+      "parts": [
+        "Glazing",
+        "GlazingWeb",
+        "GlazingSolidfront",
+        "GlazingSolidrear"
+      ]
+    },
+    {
+      "name": "SpineWeb",
+      "op": "bridge",
+      "parts": [
+        "Spine"
+      ]
+    },
+    {
+      "name": "SpineSolidfront",
+      "op": "cap",
+      "parts": [
+        "Spine",
+        "SpineWeb"
+      ],
+      "end": "front"
+    },
+    {
+      "name": "SpineSolidrear",
+      "op": "cap",
+      "parts": [
+        "Spine",
+        "SpineWeb"
+      ],
+      "end": "rear"
+    },
+    {
+      "name": "SpineSolid",
+      "op": "stitch",
+      "parts": [
+        "Spine",
+        "SpineWeb",
+        "SpineSolidfront",
+        "SpineSolidrear"
+      ]
+    },
+    {
+      "name": "WithSpineSolid",
+      "op": "join",
+      "parts": [
+        "Core",
+        "SpineSolid"
+      ]
+    },
+    {
+      "name": "WithGlazingSolid",
+      "op": "join",
+      "parts": [
+        "WithSpineSolid",
+        "GlazingSolid"
+      ]
+    },
+    {
+      "name": "WithMain",
+      "op": "join",
+      "parts": [
+        "WithGlazingSolid",
+        "Main"
+      ]
+    },
+    {
+      "name": "WithMainMirror",
+      "op": "join",
+      "parts": [
+        "WithMain",
+        "MainMirror"
+      ]
+    },
+    {
+      "name": "WithMainTip",
+      "op": "join",
+      "parts": [
+        "WithMainMirror",
+        "MainTip"
+      ]
+    },
+    {
+      "name": "WithMainTipMirror",
+      "op": "join",
+      "parts": [
+        "WithMainTip",
+        "MainTipMirror"
+      ]
+    },
+    {
+      "name": "WithFin",
+      "op": "join",
+      "parts": [
+        "WithMainTipMirror",
+        "Fin"
+      ]
+    },
+    {
+      "name": "WithFinCap",
+      "op": "join",
+      "parts": [
+        "WithFin",
+        "FinCap"
+      ]
+    },
+    {
+      "name": "WithTail",
+      "op": "join",
+      "parts": [
+        "WithFinCap",
+        "Tail"
+      ]
+    },
+    {
+      "name": "WithTailMirror",
+      "op": "join",
+      "parts": [
+        "WithTail",
+        "TailMirror"
+      ]
+    },
+    {
+      "name": "WithTailTip",
+      "op": "join",
+      "parts": [
+        "WithTailMirror",
+        "TailTip"
+      ]
+    },
+    {
+      "name": "BellX1",
+      "op": "join",
+      "parts": [
+        "WithTailTip",
+        "TailTipMirror"
+      ]
+    }
+  ]
+}

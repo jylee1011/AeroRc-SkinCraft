@@ -1,0 +1,92 @@
+{
+  "axis": "y",
+  "mirror": true,
+  "driver": "MainTip-3",
+  "parameter": "TipSpanY",
+  "fixed": [
+    "MainTip-0",
+    "MainTip-1"
+  ],
+  "gaps": [
+    "independent",
+    "independent",
+    "preserve"
+  ],
+  "targets_mm": [
+    249,
+    250,
+    251,
+    250
+  ],
+  "sections": [
+    {
+      "sketch": "MainTip-0",
+      "mm": 220.6185567
+    },
+    {
+      "sketch": "MainTip-1",
+      "mm": 238.1443299
+    },
+    {
+      "sketch": "MainTip-2",
+      "mm": 248.4536082,
+      "dimension": "d49"
+    },
+    {
+      "sketch": "MainTip-3",
+      "mm": 250,
+      "dimension": "d51"
+    }
+  ],
+  "roles": {
+    "wing": {
+      "box": [
+        [
+          500.0,
+          250.0,
+          -22.271349
+        ],
+        [
+          509.278351,
+          250.0,
+          -19.790507
+        ]
+      ],
+      "projection": "T98_wing",
+      "offset": "Direct_wing",
+      "station": "MainTip-3"
+    },
+    "fin": {
+      "box": [
+        [
+          708.247423,
+          -2.003482,
+          182.474227
+        ],
+        [
+          732.989691,
+          2.003482,
+          182.474227
+        ]
+      ],
+      "projection": "T98_fin",
+      "offset": "Direct_fin"
+    },
+    "intake": {
+      "box": [
+        [
+          228.865979,
+          21.649485,
+          -6.185567
+        ],
+        [
+          228.865979,
+          49.16005,
+          42.268041
+        ]
+      ],
+      "projection": "T98_intake",
+      "offset": "Direct_intake"
+    }
+  }
+}
